@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Module Index — News Application Documentation</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#edf0f2;color:#333}
+    .wy-nav-top{background:#2980b9;color:#fff;padding:16px 24px;font-size:1.2rem;font-weight:bold}
+    .wy-nav-side{position:fixed;top:50px;left:0;width:220px;height:100%;background:#343131;overflow-y:auto}
+    .wy-nav-side .caption{color:#aaa;font-size:.7rem;text-transform:uppercase;letter-spacing:1px;padding:12px 16px 4px}
+    .wy-nav-side a{display:block;padding:7px 16px;color:#d9d9d9;text-decoration:none;font-size:.85rem}
+    .wy-nav-side a:hover{background:#2980b9;color:#fff}
+    .wy-nav-content-wrap{margin-left:220px;background:#fff}
+    .wy-nav-content{padding:32px 40px;max-width:900px}
+    h1{border-bottom:2px solid #2980b9;padding-bottom:8px;color:#2c3e50;margin-bottom:20px}
+    h2{color:#2c3e50;margin:36px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px;font-size:1.3rem}
+    h3{color:#2980b9;margin:20px 0 4px;font-size:1rem;font-family:monospace}
+    .module-doc{background:#f8f9fa;border-left:4px solid #2980b9;padding:10px 14px;margin:6px 0 14px;font-size:.9rem;color:#555;line-height:1.6}
+    .member{margin:12px 0;padding:12px 14px;border:1px solid #e8e8e8;border-radius:4px;background:#fff}
+    .sig{font-family:monospace;font-size:.92rem;color:#2c3e50;font-weight:bold}
+    .sig .cls{color:#888;font-weight:normal;font-size:.8rem;margin-left:6px}
+    .doc{margin-top:6px;font-size:.88rem;color:#555;line-height:1.6}
+    .field{margin:4px 0 4px 14px;font-size:.85rem}
+    .field strong{color:#2c3e50}
+    code{background:#f0f0f0;padding:2px 5px;border-radius:3px;font-family:monospace;font-size:.87rem}
+    .footer{background:#343131;color:#aaa;text-align:center;padding:12px;font-size:.8rem;margin-left:220px}
+  </style>
+</head>
+<body>
+<div class="wy-nav-top">News Application Documentation</div>
+<div class="wy-nav-side">
+  <div class="caption">Navigation</div>
+  <a href="index.html">Home</a>
+  <a href="modules.html">Module Index</a>
+  <div class="caption">Modules</div>
+  <a href="#news-app-models">news_app.models</a>
+  <a href="#news-app-views">news_app.views</a>
+  <a href="#news-app-serializers">news_app.serializers</a>
+  <a href="#news-app-tests">news_app.tests</a>
+  <a href="#news-app-admin">news_app.admin</a>
+  <a href="#users-models">users.models</a>
+  <a href="#users-admin">users.admin</a>
+</div>
+<div class="wy-nav-content-wrap">
+<div class="wy-nav-content">
+<h1>Module Index</h1>
+
+<!-- ======================== news_app.models ======================== -->
+<h2 id="news-app-models">news_app.models</h2>
+<div class="module-doc">Models for the news_app application.</div>
+
+<h3>class Publisher<span class="cls">(models.Model)</span></h3>
+<div class="member">
+  <div class="sig">Publisher</div>
+  <div class="doc">Represents a news publisher organisation.</div>
+  <div class="field"><strong>name</strong> — <code>CharField(max_length=255)</code> — The publisher's display name.</div>
+  <div style="margin-top:8px">
+    <div class="sig">__str__(self)</div>
+    <div class="doc">Return the publisher's name as its string representation.</div>
+  </div>
+</div>
+
+<h3>class Article<span class="cls">(models.Model)</span></h3>
+<div class="member">
+  <div class="sig">Article</div>
+  <div class="doc">Represents a news article written by a journalist.</div>
+  <div class="field"><strong>title</strong> — <code>CharField(max_length=255)</code></div>
+  <div class="field"><strong>content</strong> — <code>TextField</code></div>
+  <div class="field"><strong>approved</strong> — <code>BooleanField(default=False)</code> — Whether the article has been approved by an editor.</div>
+  <div class="field"><strong>publisher</strong> — <code>ForeignKey → Publisher</code></div>
+  <div class="field"><strong>journalist</strong> — <code>ForeignKey → CustomUser</code></div>
+  <div style="margin-top:8px">
+    <div class="sig">__str__(self)</div>
+    <div class="doc">Return the article title as its string representation.</div>
+  </div>
+</div>
+
+<h3>class Newsletter<span class="cls">(models.Model)</span></h3>
+<div class="member">
+  <div class="sig">Newsletter</div>
+  <div class="doc">Represents a newsletter published by a journalist or publisher.</div>
+  <div class="field"><strong>title</strong> — <code>CharField(max_length=255)</code></div>
+  <div class="field"><strong>content</strong> — <code>TextField</code></div>
+  <div class="field"><strong>publisher</strong> — <code>ForeignKey → Publisher</code> (nullable) — The publisher of this newsletter, if published under a publisher.</div>
+  <div class="field"><strong>journalist</strong> — <code>ForeignKey → CustomUser</code> (nullable) — The journalist who authored this newsletter independently.</div>
+  <div class="field"><strong>created_at</strong> — <code>DateTimeField(auto_now_add=True)</code></div>
+  <div style="margin-top:8px">
+    <div class="sig">__str__(self)</div>
+    <div class="doc">Return the newsletter title as its string representation.</div>
+  </div>
+</div>
+
+<!-- ======================== news_app.views ======================== -->
+<h2 id="news-app-views">news_app.views</h2>
+<div class="module-doc">Views for the news_app application.</div>
+
+<div class="member">
+  <div class="sig">create_article(request)</div>
+  <div class="doc">Allow a journalist to create a new article via POST, or display a form via GET.</div>
+</div>
+
+<div class="member">
+  <div class="sig">article_list(request)</div>
+  <div class="doc">Display all articles for an editor to review and approve.</div>
+</div>
+
+<div class="member">
+  <div class="sig">_get_subscriber_emails(article)</div>
+  <div class="doc">
+    Return a deduplicated list of email addresses for all subscribers of an article.<br><br>
+    Collects emails from users subscribed to either the article's publisher or the article's journalist.
+  </div>
+</div>
+
+<div class="member">
+  <div class="sig">_send_article_notification(article)</div>
+  <div class="doc">
+    Send an email notification about a newly approved article to all subscribers.<br><br>
+    Uses <code>send_mass_mail</code> for efficiency — one connection, one message per recipient.
+    Returns the number of emails successfully sent.
+  </div>
+</div>
+
+<div class="member">
+  <div class="sig">approve_article(request, id)</div>
+  <div class="doc">
+    Allow an editor to review and approve an article by its ID.<br><br>
+    On POST, marks the article as approved and sends email notifications
+    to all subscribers of the article's publisher and journalist.
+  </div>
+</div>
+
+<div class="member">
+  <div class="sig">get_articles(request)</div>
+  <div class="doc">
+    Return approved articles filtered by the requesting user's subscriptions.<br><br>
+    If the user is authenticated, only articles from their subscribed publishers
+    and journalists are returned. Anonymous users receive all approved articles.
+  </div>
+</div>
+
+<div class="member">
+  <div class="sig">get_newsletters(request)</div>
+  <div class="doc">
+    Return newsletters filtered by the requesting user's subscriptions.<br><br>
+    If the user is authenticated, only newsletters from their subscribed publishers
+    and journalists are returned. Anonymous users receive all newsletters.
+  </div>
+</div>
+
+<!-- ======================== news_app.serializers ======================== -->
+<h2 id="news-app-serializers">news_app.serializers</h2>
+<div class="module-doc">Serializers for the news_app application.</div>
+
+<div class="member">
+  <div class="sig">class ArticleSerializer<span class="cls">(ModelSerializer)</span></div>
+  <div class="doc">Serialize Article model instances to and from JSON for the REST API.</div>
+  <div class="field"><strong>Meta.model</strong> — <code>Article</code></div>
+  <div class="field"><strong>Meta.fields</strong> — <code>"__all__"</code></div>
+</div>
+
+<div class="member">
+  <div class="sig">class NewsletterSerializer<span class="cls">(ModelSerializer)</span></div>
+  <div class="doc">Serialize Newsletter model instances to and from JSON for the REST API.</div>
+  <div class="field"><strong>Meta.model</strong> — <code>Newsletter</code></div>
+  <div class="field"><strong>Meta.fields</strong> — <code>"__all__"</code></div>
+</div>
+
+<!-- ======================== news_app.tests ======================== -->
+<h2 id="news-app-tests">news_app.tests</h2>
+<div class="module-doc">Automated unit tests for the news_app RESTful API.</div>
+
+<div class="member">
+  <div class="sig">class BaseTestCase<span class="cls">(TestCase)</span></div>
+  <div class="doc">Base test case that sets up shared fixtures for all API tests.</div>
+  <div style="margin-top:8px">
+    <div class="sig">setUp(self)</div>
+    <div class="doc">Create publishers, users, and articles used across tests.</div>
+  </div>
+</div>
+
+<div class="member">
+  <div class="sig">class ArticleAPITest<span class="cls">(BaseTestCase)</span></div>
+  <div class="doc">Tests for the /api/articles/ endpoint.</div>
+  <div class="field">test_unauthenticated_user_sees_all_approved_articles — Anonymous users should receive all approved articles.</div>
+  <div class="field">test_unauthenticated_user_does_not_see_pending_articles — Anonymous users should not see unapproved articles.</div>
+  <div class="field">test_subscribed_reader_sees_only_subscribed_articles — A reader with subscriptions should only receive articles from those sources.</div>
+  <div class="field">test_subscribed_reader_does_not_see_pending_articles — A subscribed reader should not see unapproved articles from their subscriptions.</div>
+  <div class="field">test_unsubscribed_reader_sees_all_approved_articles — A reader with no subscriptions should receive all approved articles.</div>
+  <div class="field">test_reader_subscribed_to_journalist_sees_their_articles — A reader subscribed to a journalist should see that journalist's articles.</div>
+  <div class="field">test_api_returns_200_status — The articles API endpoint should always return HTTP 200.</div>
+  <div class="field">test_api_response_contains_expected_fields — Each article in the response should contain the required fields.</div>
+</div>
+
+<div class="member">
+  <div class="sig">class NewsletterAPITest<span class="cls">(BaseTestCase)</span></div>
+  <div class="doc">Tests for the /api/newsletters/ endpoint.</div>
+  <div class="field">test_unauthenticated_user_sees_all_newsletters — Anonymous users should receive all newsletters.</div>
+  <div class="field">test_subscribed_reader_sees_only_subscribed_newsletters — A reader with subscriptions should only see newsletters from those sources.</div>
+  <div class="field">test_newsletter_api_returns_200_status — The newsletters API endpoint should always return HTTP 200.</div>
+</div>
+
+<div class="member">
+  <div class="sig">class ApprovalWorkflowTest<span class="cls">(BaseTestCase)</span></div>
+  <div class="doc">Tests for the article approval workflow.</div>
+  <div class="field">test_editor_can_approve_article — An editor should be able to approve a pending article.</div>
+  <div class="field">test_non_editor_cannot_approve_article — A journalist should receive a 403 Forbidden when trying to approve an article.</div>
+  <div class="field">test_unauthenticated_user_cannot_approve_article — An unauthenticated user should be redirected away from the approval page.</div>
+</div>
+
+<div class="member">
+  <div class="sig">class UserRoleTest<span class="cls">(BaseTestCase)</span></div>
+  <div class="doc">Tests for user role and group assignment.</div>
+  <div class="field">test_journalist_is_assigned_journalist_group — A journalist user should automatically be placed in the Journalist group.</div>
+  <div class="field">test_reader_is_assigned_reader_group — A reader user should automatically be placed in the Reader group.</div>
+  <div class="field">test_editor_is_assigned_editor_group — An editor user should automatically be placed in the Editor group.</div>
+  <div class="field">test_reader_can_subscribe_to_publisher — A reader should be able to subscribe to a publisher.</div>
+  <div class="field">test_reader_can_subscribe_to_journalist — A reader should be able to subscribe to a journalist.</div>
+</div>
+
+<!-- ======================== news_app.admin ======================== -->
+<h2 id="news-app-admin">news_app.admin</h2>
+<div class="module-doc">Admin configuration for the news_app models.</div>
+
+<div class="member">
+  <div class="sig">class PublisherAdmin<span class="cls">(ModelAdmin)</span></div>
+  <div class="doc">Admin interface for the Publisher model.</div>
+</div>
+<div class="member">
+  <div class="sig">class ArticleAdmin<span class="cls">(ModelAdmin)</span></div>
+  <div class="doc">Admin interface for the Article model.</div>
+</div>
+<div class="member">
+  <div class="sig">class NewsletterAdmin<span class="cls">(ModelAdmin)</span></div>
+  <div class="doc">Admin interface for the Newsletter model.</div>
+</div>
+
+<!-- ======================== users.models ======================== -->
+<h2 id="users-models">users.models</h2>
+<div class="module-doc">Models for the users application.</div>
+
+<div class="member">
+  <div class="sig">class CustomUser<span class="cls">(AbstractUser)</span></div>
+  <div class="doc">Custom user model extending AbstractUser with role and subscription fields.</div>
+  <div class="field"><strong>role</strong> — <code>CharField</code> — One of: <code>"reader"</code>, <code>"editor"</code>, <code>"journalist"</code>.</div>
+  <div class="field"><strong>subscribed_publishers</strong> — <code>ManyToManyField → Publisher</code> — Publishers this reader has subscribed to.</div>
+  <div class="field"><strong>subscribed_journalists</strong> — <code>ManyToManyField → self</code> — Journalists this reader has subscribed to.</div>
+  <div class="field"><strong>independent_articles</strong> — <code>ManyToManyField → Article</code> — Articles published independently by this journalist.</div>
+  <div style="margin-top:8px">
+    <div class="sig">save(self, *args, **kwargs)</div>
+    <div class="doc">Save the user and automatically assign them to the appropriate group. Clears fields that don't apply to the current role (e.g. subscription fields are cleared for journalists).</div>
+  </div>
+  <div style="margin-top:8px">
+    <div class="sig">__str__(self)</div>
+    <div class="doc">Return the username as the string representation.</div>
+  </div>
+</div>
+
+<!-- ======================== users.admin ======================== -->
+<h2 id="users-admin">users.admin</h2>
+<div class="module-doc">Admin configuration for the users models.</div>
+
+<div class="member">
+  <div class="sig">class CustomUserAdmin<span class="cls">(UserAdmin)</span></div>
+  <div class="doc">Admin interface for the CustomUser model. Extends Django's built-in UserAdmin with role and subscription fields.</div>
+</div>
+
+</div>
+</div>
+<div class="footer">News Application Documentation &copy; 2025 Yolanda — Built with Sphinx + sphinx-rtd-theme</div>
+</body>
+</html>

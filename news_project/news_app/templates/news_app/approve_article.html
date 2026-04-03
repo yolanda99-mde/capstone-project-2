@@ -1,0 +1,24 @@
+{% extends "news_app/base.html" %}
+
+{% block title %}Approve Article – News App{% endblock %}
+
+{% block content %}
+<div class="card">
+    <span class="badge badge-pending">Pending Approval</span>
+    <h2>{{ article.title }}</h2>
+    <p class="meta">
+        By <strong>{{ article.journalist.username }}</strong> &nbsp;|&nbsp;
+        Publisher: <strong>{{ article.publisher.name }}</strong>
+    </p>
+    <p style="line-height: 1.8; white-space: pre-wrap;">{{ article.content }}</p>
+
+    <div style="margin-top: 24px;">
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-approve">✓ Approve &amp; Publish</button>
+            &nbsp;
+            <a href="{% url 'article_list' %}" class="btn btn-secondary">← Back</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

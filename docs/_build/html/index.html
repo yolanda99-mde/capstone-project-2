@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>News Application Documentation</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#edf0f2;color:#333}
+    .wy-nav-top{background:#2980b9;color:#fff;padding:16px 24px;font-size:1.2rem;font-weight:bold}
+    .wy-nav-side{position:fixed;top:50px;left:0;width:220px;height:100%;background:#343131;overflow-y:auto}
+    .wy-nav-side .caption{color:#aaa;font-size:.7rem;text-transform:uppercase;letter-spacing:1px;padding:12px 16px 4px}
+    .wy-nav-side a{display:block;padding:7px 16px;color:#d9d9d9;text-decoration:none;font-size:.85rem}
+    .wy-nav-side a:hover{background:#2980b9;color:#fff}
+    .wy-nav-content-wrap{margin-left:220px;background:#fff}
+    .wy-nav-content{padding:32px 40px;max-width:900px}
+    h1{border-bottom:2px solid #2980b9;padding-bottom:8px;color:#2c3e50;margin-bottom:20px}
+    h2{color:#2c3e50;margin:28px 0 10px;border-bottom:1px solid #ddd;padding-bottom:4px}
+    p{line-height:1.7;margin-bottom:12px;color:#555}
+    ul{margin:0 0 14px 20px;line-height:1.8}
+    a{color:#2980b9}
+    .footer{background:#343131;color:#aaa;text-align:center;padding:12px;font-size:.8rem;margin-left:220px}
+  </style>
+</head>
+<body>
+<div class="wy-nav-top">News Application Documentation</div>
+<div class="wy-nav-side">
+  <div class="caption">Navigation</div>
+  <a href="index.html">Home</a>
+  <a href="modules.html">Module Index</a>
+  <div class="caption">Modules</div>
+  <a href="modules.html#news-app-models">news_app.models</a>
+  <a href="modules.html#news-app-views">news_app.views</a>
+  <a href="modules.html#news-app-serializers">news_app.serializers</a>
+  <a href="modules.html#news-app-tests">news_app.tests</a>
+  <a href="modules.html#news-app-admin">news_app.admin</a>
+  <a href="modules.html#users-models">users.models</a>
+  <a href="modules.html#users-admin">users.admin</a>
+</div>
+<div class="wy-nav-content-wrap">
+  <div class="wy-nav-content">
+    <h1>News Application Documentation</h1>
+    <p>
+      Welcome to the documentation for the <strong>News Application</strong> — a Django project
+      built as part of the HyperionDev Capstone series. It provides readers with access to news
+      articles authored by independent journalists, managed under the oversight of editors.
+    </p>
+    <h2>Project Overview</h2>
+    <p>The application implements the following features:</p>
+    <ul>
+      <li>Custom user model with three roles: <strong>Reader</strong>, <strong>Editor</strong>, <strong>Journalist</strong></li>
+      <li>Journalists can write and submit articles for editorial review</li>
+      <li>Editors can approve articles via a dedicated review dashboard</li>
+      <li>Readers can subscribe to publishers and individual journalists</li>
+      <li>On approval, email notifications are sent to all relevant subscribers</li>
+      <li>RESTful API (Django REST Framework) for articles and newsletters, filtered by subscriptions</li>
+      <li>Newsletter model supporting both publisher and journalist-authored newsletters</li>
+      <li>Comprehensive unit tests covering the API and approval workflow</li>
+      <li>MariaDB/MySQL database configuration</li>
+      <li>Docker containerisation for deployment</li>
+    </ul>
+    <h2>Contents</h2>
+    <ul>
+      <li><a href="modules.html">Module Index</a> — Full documentation of all modules, classes, and functions</li>
+    </ul>
+    <h2>Quick Start</h2>
+    <p>See <code>README.md</code> for setup instructions using venv or Docker.</p>
+  </div>
+</div>
+<div class="footer">News Application Documentation &copy; 2025 Yolanda — Built with Sphinx + sphinx-rtd-theme</div>
+</body>
+</html>
